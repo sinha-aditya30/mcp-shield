@@ -115,7 +115,7 @@ Figure~\ref{fig:arch} shows the parts. Each layer returns findings with a severi
 
 \textbf{L4, policy.} L4 is a YAML file of per-tool rules: allow, deny, read-only or confirm, with limits on paths, domains, recipients and length. A sensitive read taints the session. After that, outbound calls need confirmation, and arguments that copy the sensitive data are blocked, including common encodings of it. A server the policy does not name falls to the default rule. In the sandbox policy that rule allows the call and treats the server as outbound.
 
-\textbf{L5, audit.} L5 appends one JSON line per listing, call and result, with the action and the reason. A small Streamlit dashboard reads it.
+\textbf{L5, audit.} L5 appends one JSON line per listing, call and result, with the action and the reason. The project plan proposed a Streamlit dashboard to read it. We built a small web app instead (\texttt{app.py}, standard library only).
 
 \textbf{Proxy.} The proxy speaks MCP over stdio using version 2.4.1 of the Python SDK. It fetches a server's definitions again before each call instead of trusting change notifications. It drops titles, annotations, prompts and resources, because nothing scans them. Confirmations use MCP elicitation. A client without elicitation gets a refusal. HTTP transport is not supported.
 
@@ -413,7 +413,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e '.[eval,dev]'
 .venv/bin/python -m pytest
 \end{verbatim}}
-The suite gives 399 passed and 1 skipped (the test that needs the real Cisco scanner). Install with \texttt{-e}, because L3 trains from \texttt{data/} when it starts.
+The suite gives 417 passed and 1 skipped (the test that needs the real Cisco scanner). Install with \texttt{-e}, because L3 trains from \texttt{data/} when it starts.
 
 \textbf{Scripted results in this report} (use new file names; the runner refuses to overwrite):\par
 {\footnotesize\begin{verbatim}

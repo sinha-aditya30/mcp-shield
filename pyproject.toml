@@ -11,7 +11,7 @@ dependencies = ["mcp>=2.4.1,<3", "pyyaml>=6"]
 
 [project.optional-dependencies]
 l3 = ["scikit-learn"]
-eval = ["pandas", "matplotlib", "streamlit", "scikit-learn"]
+eval = ["pandas", "matplotlib", "scikit-learn"]
 dev = ["pytest"]
 
 [project.scripts]
@@ -22,3 +22,4 @@ packages = ["mcp_shield", "sandbox", "evalharness"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

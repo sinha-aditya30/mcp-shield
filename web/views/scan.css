@@ -1,0 +1,65 @@
+/* scoped under .view-scan */
+.view-scan h1 { margin-bottom: .5rem; }
+.view-scan h1 + p { margin-bottom: var(--gap); }
+.view-scan .columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: calc(var(--gap) * 1.5); align-items: start; grid-template-areas: "write decide" "honest decide"; grid-template-rows: auto 1fr; row-gap: 1.25rem; }
+.view-scan .write { grid-area: write; }
+.view-scan .decide { grid-area: decide; }
+.view-scan .honest { grid-area: honest; display: grid; gap: .5rem; }
+.view-scan label { display: block; font-weight: 600; margin-bottom: .4rem; }
+
+.view-scan .examples { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.25rem; }
+.view-scan .examples span { width: 100%; }
+.view-scan .pick { min-height: 2.75rem; padding: .45rem .85rem; border: 0; border-radius: var(--radius); background: var(--sunk); cursor: pointer; font-weight: 500; }
+.view-scan .pick:hover { background: var(--line); }
+.view-scan .pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* The mirror sits behind the text box and only paints the marks, so both must wrap identically. */
+.view-scan .editor { position: relative; }
+.view-scan textarea, .view-scan .mirror {
+  width: 100%; margin: 0; padding: .9rem 1rem; border: 1.5px solid #868e99; border-radius: var(--radius);
+  font: 400 var(--lead)/1.75 "Instrument Sans", system-ui, sans-serif; letter-spacing: normal;
+  white-space: pre-wrap; overflow-wrap: break-word; overflow-y: scroll; scrollbar-gutter: stable;
+}
+.view-scan textarea { display: block; position: relative; background: transparent; resize: vertical; min-height: 9rem; height: 14rem; }
+.view-scan .mirror { position: absolute; inset: 0; color: transparent; border-color: transparent; }
+.view-scan .mirror mark { border-radius: 3px; color: transparent; }
+.view-scan .mirror mark.strong { background: var(--leak-soft); box-shadow: 0 2px 0 var(--leak); }
+.view-scan .mirror mark.weaker { background: var(--warn-soft); box-shadow: 0 2px 0 var(--warn); }
+
+.view-scan .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; min-height: 2.75rem; margin-top: .5rem; }
+.view-scan .count.over { color: var(--warn); font-weight: 600; }
+.view-scan .honest a { font-weight: 600; }
+
+.view-scan .state { min-height: 1.5em; margin-bottom: .6rem; }
+.view-scan .problem { display: grid; gap: .75rem; justify-items: start; margin-bottom: 1rem; }
+.view-scan .lead { font-size: var(--lead); }
+.view-scan .decision { padding: 1.1rem 1.35rem 1.2rem; border-radius: var(--radius); }
+.view-scan .decision h2 { font-size: var(--title); line-height: 1.15; margin-bottom: .3rem; }
+.view-scan .decision p { font-size: var(--lead); line-height: 1.4; }
+.view-scan .decision.stop { background: var(--stop-soft); }
+.view-scan .decision.stop h2 { color: var(--stop); }
+.view-scan .decision.warn { background: var(--warn-soft); }
+.view-scan .decision.warn h2 { color: var(--warn); }
+.view-scan .decision.none { background: var(--sunk); }
+.view-scan .none-found { margin-top: 1rem; }
+
+.view-scan .reason { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1rem; padding: 1.1rem 0; }
+.view-scan .reason + .reason { border-top: 1px solid var(--line); }
+.view-scan .strength { font-weight: 650; }
+.view-scan .high .strength { color: var(--leak); }
+.view-scan .medium .strength { color: var(--warn); }
+.view-scan .low .strength { color: var(--muted); }
+.view-scan .strength span { display: block; color: var(--muted); font-weight: 400; font-size: var(--small); }
+.view-scan .detail, .view-scan .found { margin-top: .35rem; }
+.view-scan .found { overflow-wrap: anywhere; }
+.view-scan .found q { font-family: var(--mono); font-size: var(--small); background: var(--sunk); border-radius: 3px; padding: .1em .35em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.view-scan .found q::before, .view-scan .found q::after { content: none; }
+.view-scan .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 899px) {
+  /* one column, with the decision right under the text box */
+  .view-scan .columns { grid-template-columns: minmax(0, 1fr); grid-template-areas: "write" "decide" "honest"; grid-template-rows: none; }
+  .view-scan textarea { height: 13rem; }
+  .view-scan .reason { grid-template-columns: minmax(0, 1fr); }
+  .view-scan .strength span { display: inline; margin-left: .6rem; }
+}

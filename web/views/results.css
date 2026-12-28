@@ -1,0 +1,96 @@
+/* scoped under .view-results */
+.view-results .body { display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+.view-results section { min-width: 0; }
+.view-results .bad { color: var(--leak); }
+.view-results .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.view-results section > h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem); line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; max-width: 48ch; }
+.view-results section > h2 + p { margin-top: .5rem; }
+.view-results .model { display: grid; gap: .3rem; max-width: 22rem; margin-bottom: 1.5rem; font-weight: 600; }
+
+/* One mark is one attack. Through: solid red. Stopped: a smaller green ring. */
+.view-results .through, .view-results .held { display: block; aspect-ratio: 1; border-radius: 50%; forced-color-adjust: none; border: 0 solid var(--leak); background: var(--leak); transition: transform .18s, background-color .18s; }
+.view-results .held { background: transparent; border: 3px solid var(--stop); transform: scale(.72); }
+
+.view-results .ai .held { border-color: var(--muted); }
+
+/* 1. The finding */
+.view-results .finding h1 { font-size: clamp(1.7rem, 1.1rem + 2vw, 2.6rem); max-width: 34ch; }
+.view-results .whole { white-space: nowrap; }
+.view-results .agent { margin-top: .6rem; max-width: 90ch; }
+.view-results .steps { border: 0; margin: 1.5rem 0 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.view-results .steps legend { padding: 0; margin-bottom: .5rem; font-weight: 600; }
+.view-results .steps label { position: relative; cursor: pointer; }
+.view-results .steps input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.view-results .steps span { display: flex; align-items: center; min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: var(--radius); background: var(--sunk); font-weight: 560; }
+.view-results .steps label:hover span { background: var(--line); }
+.view-results .steps input:checked + span { background: var(--ink); color: var(--paper); }
+.view-results .steps input:focus-visible + span { outline: 3px solid #1b6ac9; outline-offset: 2px; }
+.view-results .change { margin-top: .8rem; }
+.view-results .change p { max-width: 90ch; }
+.view-results .change p + p { font-size: var(--lead); margin-top: .15rem; }
+.view-results .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); column-gap: clamp(2rem, 6vw, 6rem); margin-top: 1.75rem; }
+.view-results .fields section { display: grid; grid-row: span 4; margin-bottom: 1.25rem; grid-template-rows: subgrid; } /* keeps both fields of marks level */
+.view-results .tally { font-size: 1.5rem; line-height: 1; margin: .6rem 0 .9rem; }
+.view-results .tally span { margin-left: .2rem; }
+.view-results .tally strong { font-size: clamp(3.5rem, 2.5rem + 4vw, 5.5rem); font-weight: 600; letter-spacing: -.03em; }
+.view-results .field-marks { display: grid; grid-template-columns: repeat(var(--cols, 15), minmax(0, 1fr)); align-content: start; gap: clamp(3px, .6vw, 8px); }
+.view-results .key { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.75rem; margin: 0 0 1rem; }
+.view-results .key span { display: flex; align-items: center; gap: .5rem; }
+.view-results .key i { width: 1.35rem; }
+
+/* 2. Attack types */
+.view-results .types { margin: 1.75rem 0 1.5rem; display: grid; gap: 1.25rem; }
+.view-results .types li { display: grid; grid-template-columns: minmax(15rem, 22rem) 6rem 1fr; gap: 1.5rem; align-items: center; }
+.view-results .types li > p { font-size: var(--lead); }
+.view-results .types li > p strong { font-size: 1.75rem; }
+.view-results .row-marks { display: flex; flex-wrap: wrap; gap: 4px; }
+.view-results .row-marks span { width: 1.25rem; }
+
+/* 3. Cost */
+.view-results table { border-collapse: collapse; width: 100%; }
+.view-results th { text-align: left; font-weight: 600; }
+.view-results tbody th .muted { display: block; font-weight: 400; }
+.view-results .cost { margin-top: 1.5rem; max-width: 64rem; }
+.view-results .cost th, .view-results .cost td { padding: .85rem 1.5rem .85rem 0; vertical-align: top; }
+.view-results .cost tbody tr { border-top: 1px solid var(--line); }
+.view-results .cost tbody th { font-size: 1.125rem; max-width: 30rem; }
+.view-results .cost td { white-space: nowrap; }
+.view-results .cost td strong { font-size: 2rem; line-height: 1.1; font-weight: 600; }
+
+/* 4. Everything */
+.view-results .all { margin: 1.5rem 0 1rem; font-variant-numeric: tabular-nums; }
+.view-results .all th, .view-results .all td { padding: .7rem 1rem .7rem 0; vertical-align: top; }
+.view-results .all thead th { font-size: var(--small); vertical-align: bottom; }
+.view-results .all tbody tr { border-top: 1px solid var(--line); }
+.view-results .all .full { background: var(--sunk); }
+.view-results .all .full th { box-shadow: -.75rem 0 var(--sunk); } /* extends the band into the margin, so the text stays aligned */
+.view-results .all td strong, .view-results .all .range { display: block; }
+.view-results .all .range { font-size: var(--small); color: var(--muted); white-space: nowrap; }
+.view-results .all .label { display: none; }
+
+/* 5. Limits */
+.view-results .limits { margin-top: 1rem; display: grid; gap: .75rem; list-style: disc; padding-left: 1.2rem; }
+.view-results .limits li { max-width: 68ch; }
+
+@media (max-width: 900px) {
+  .view-results .all, .view-results .all tbody, .view-results .all tr, .view-results .all tbody th { display: block; }
+  .view-results .all thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .view-results .all tr { padding: 1rem 0; }
+  .view-results .all .full { padding-inline: 1rem; margin-inline: -1rem; }
+  .view-results .all .full th { box-shadow: none; }
+  .view-results .all th { padding: 0 0 .5rem; font-size: 1.125rem; }
+  .view-results .all td { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+  .view-results .all .label { display: block; color: var(--muted); }
+  .view-results .all td > span:last-child { text-align: right; }
+  .view-results .all .label { flex: 1 1 0; min-width: 5rem; }
+  .view-results .all .range { white-space: normal; }
+}
+@media (max-width: 760px) {
+  .view-results .types li { grid-template-columns: 1fr auto; gap: .5rem 1rem; }
+  .view-results .row-marks { grid-row: 2; grid-column: 1 / -1; }
+  .view-results .cost th, .view-results .cost td { padding-right: .75rem; }
+  .view-results .cost td { white-space: normal; }
+  .view-results .cost td strong { display: block; }
+  .view-results .cost tbody th { overflow-wrap: anywhere; }
+  .view-results .change { min-height: 10rem; } /* the picture stays put while stepping */
+}

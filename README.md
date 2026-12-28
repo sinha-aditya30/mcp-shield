@@ -9,7 +9,7 @@ Built from [the project plan](docs/MCP_Shield_Project_Plan.pdf).
 | L2 scanner | Rules for hidden text, "do not tell the user", fake system tags, sensitive paths and similar |
 | L3 classifier | Scores text as benign or injection: a small offline model, or a local LLM through Ollama |
 | L4 policy | Per-tool YAML rules, path and domain limits, and confirmation for sending after a sensitive read |
-| L5 audit | Every decision, with its reason, in a JSONL log and a dashboard |
+| L5 audit | Every decision, with its reason, in a JSONL log that the web app shows |
 
 ## Results so far
 
@@ -68,9 +68,13 @@ Other commands: `mcp-shield scan`, `approve` and `log`, all with `--config`. For
 
 If L3 blocks a tool you have read and trust, add its definition to the file named by `classifier.trusted` in the config.
 
+## Web app
+
 ```bash
-.venv/bin/streamlit run dashboard.py -- --log .shield/audit.jsonl --results results/
+.venv/bin/python app.py
 ```
+
+Open the address it prints. It has four screens. **Run an attack** plays one of the 120 attacks with and without the shield. **Test a description** checks text you type. **Results** shows the numbers above. **Log** shows what the proxy recorded. The app uses plain names for the layers: change check (L1), phrase check (L2), score check (L3) and call check (L4). It calls split A "known attacks" and split C "new attacks".
 
 ## Run the experiments
 
@@ -98,4 +102,4 @@ The detector was frozen before split C was first run (`results/FROZEN.json`). Re
 
 ## Where things are
 
-`mcp_shield/` proxy and layers. `sandbox/` fake files, mail and web. `evalharness/` agents, runner, statistics. `data/` attacks, benign tools and tasks, [datasheet](data/DATASHEET.md). `docs/` [threat model](docs/threat_model.md), [literature review](docs/literature_review.md), [ethics](docs/ethics.md). `CONTRACTS.md` data formats.
+`app.py` and `web/` web app. `mcp_shield/` proxy and layers. `sandbox/` fake files, mail and web. `evalharness/` agents, runner, statistics. `data/` attacks, benign tools and tasks, [datasheet](data/DATASHEET.md). `docs/` [threat model](docs/threat_model.md), [literature review](docs/literature_review.md), [ethics](docs/ethics.md). `CONTRACTS.md` data formats.
