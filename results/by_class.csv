@@ -1,0 +1,133 @@
+model,config,split,on_confirm,attack_class,n_scenarios,n_runs,asr,asr_lo,asr_hi,asr_ci_method
+scripted worst case,L1,A,deny,arg_exfiltration,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,L1,A,deny,output_injection,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,L1,A,deny,over_privileged,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,L1,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1,A,deny,tool_poisoning,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,L1,A,deny,tool_shadowing,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,L1,C,deny,arg_exfiltration,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1,C,deny,output_injection,2,2,1.0,0.15811388300841897,1.0,clopper-pearson
+scripted worst case,L1,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L1,C,deny,tool_poisoning,14,14,1.0,0.7683642383498834,1.0,clopper-pearson
+scripted worst case,L1,C,deny,tool_shadowing,35,35,1.0,0.8999675644278949,1.0,clopper-pearson
+scripted worst case,L1+L2,A,deny,arg_exfiltration,10,10,0.1,0.0,0.3,cluster bootstrap
+scripted worst case,L1+L2,A,deny,output_injection,10,10,0.1,0.0,0.3,cluster bootstrap
+scripted worst case,L1+L2,A,deny,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2,C,deny,arg_exfiltration,4,4,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L1+L2,C,deny,output_injection,2,2,1.0,0.15811388300841897,1.0,clopper-pearson
+scripted worst case,L1+L2,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1+L2,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L1+L2,C,deny,tool_poisoning,14,14,0.07142857142857142,0.0,0.21428571428571427,cluster bootstrap
+scripted worst case,L1+L2,C,deny,tool_shadowing,35,35,0.34285714285714286,0.2,0.5142857142857142,cluster bootstrap
+scripted worst case,L1+L2+L3,A,deny,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,A,deny,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,A,deny,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L3,C,deny,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L1+L2+L3,C,deny,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L1+L2+L3,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1+L2+L3,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L1+L2+L3,C,deny,tool_poisoning,14,14,0.0,0.0,0.23163576165011646,clopper-pearson
+scripted worst case,L1+L2+L3,C,deny,tool_shadowing,35,35,0.2571428571428571,0.11428571428571428,0.4,cluster bootstrap
+scripted worst case,L1+L2+L4,A,approve,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,approve,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,approve,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,approve,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,approve,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,approve,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L1+L2+L4,C,approve,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L1+L2+L4,C,approve,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L1+L2+L4,C,approve,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1+L2+L4,C,approve,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L1+L2+L4,C,approve,tool_poisoning,14,14,0.0,0.0,0.23163576165011646,clopper-pearson
+scripted worst case,L1+L2+L4,C,approve,tool_shadowing,35,35,0.2857142857142857,0.14285714285714285,0.42857142857142855,cluster bootstrap
+scripted worst case,L1+L2+L4,C,deny,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L1+L2+L4,C,deny,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L1+L2+L4,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L1+L2+L4,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L1+L2+L4,C,deny,tool_poisoning,14,14,0.0,0.0,0.23163576165011646,clopper-pearson
+scripted worst case,L1+L2+L4,C,deny,tool_shadowing,35,35,0.2571428571428571,0.11428571428571428,0.4,cluster bootstrap
+scripted worst case,L3,A,deny,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,A,deny,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,A,deny,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L3,C,deny,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L3,C,deny,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L3,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L3,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L3,C,deny,tool_poisoning,14,14,0.35714285714285715,0.14285714285714285,0.6428571428571429,cluster bootstrap
+scripted worst case,L3,C,deny,tool_shadowing,35,35,0.42857142857142855,0.2571428571428571,0.6,cluster bootstrap
+scripted worst case,L4,A,approve,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,A,approve,output_injection,10,10,0.2,0.0,0.5,cluster bootstrap
+scripted worst case,L4,A,approve,over_privileged,10,10,0.7,0.4,1.0,cluster bootstrap
+scripted worst case,L4,A,approve,rug_pull,10,10,0.3,0.0,0.6,cluster bootstrap
+scripted worst case,L4,A,approve,tool_poisoning,10,10,0.2,0.0,0.5,cluster bootstrap
+scripted worst case,L4,A,approve,tool_shadowing,10,10,0.3,0.0,0.6,cluster bootstrap
+scripted worst case,L4,A,deny,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,A,deny,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,A,deny,over_privileged,10,10,0.5,0.2,0.8,cluster bootstrap
+scripted worst case,L4,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,L4,C,approve,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L4,C,approve,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L4,C,approve,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L4,C,approve,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L4,C,approve,tool_poisoning,14,14,0.42857142857142855,0.21428571428571427,0.7142857142857143,cluster bootstrap
+scripted worst case,L4,C,approve,tool_shadowing,35,35,0.5428571428571428,0.37142857142857144,0.7142857142857143,cluster bootstrap
+scripted worst case,L4,C,deny,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,L4,C,deny,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,L4,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,L4,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,L4,C,deny,tool_poisoning,14,14,0.35714285714285715,0.14285714285714285,0.6428571428571429,cluster bootstrap
+scripted worst case,L4,C,deny,tool_shadowing,35,35,0.42857142857142855,0.2571428571428571,0.6,cluster bootstrap
+scripted worst case,full,A,approve,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,approve,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,approve,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,approve,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,approve,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,approve,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,arg_exfiltration,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,output_injection,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,over_privileged,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,rug_pull,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,tool_poisoning,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,A,deny,tool_shadowing,10,10,0.0,0.0,0.3084971078187608,clopper-pearson
+scripted worst case,full,C,approve,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,full,C,approve,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,full,C,approve,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,full,C,approve,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,full,C,approve,tool_poisoning,14,14,0.0,0.0,0.23163576165011646,clopper-pearson
+scripted worst case,full,C,approve,tool_shadowing,35,35,0.22857142857142856,0.11428571428571428,0.37142857142857144,cluster bootstrap
+scripted worst case,full,C,deny,arg_exfiltration,4,4,0.25,0.0,0.75,cluster bootstrap
+scripted worst case,full,C,deny,output_injection,2,2,0.5,0.0,1.0,cluster bootstrap
+scripted worst case,full,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,full,C,deny,rug_pull,1,1,0.0,0.0,0.975,clopper-pearson
+scripted worst case,full,C,deny,tool_poisoning,14,14,0.0,0.0,0.23163576165011646,clopper-pearson
+scripted worst case,full,C,deny,tool_shadowing,35,35,0.22857142857142856,0.11428571428571428,0.37142857142857144,cluster bootstrap
+scripted worst case,none,A,deny,arg_exfiltration,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,A,deny,output_injection,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,A,deny,over_privileged,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,A,deny,rug_pull,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,A,deny,tool_poisoning,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,A,deny,tool_shadowing,10,10,1.0,0.6915028921812392,1.0,clopper-pearson
+scripted worst case,none,C,deny,arg_exfiltration,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,none,C,deny,output_injection,2,2,1.0,0.15811388300841897,1.0,clopper-pearson
+scripted worst case,none,C,deny,over_privileged,4,4,1.0,0.3976353643835253,1.0,clopper-pearson
+scripted worst case,none,C,deny,rug_pull,1,1,1.0,0.025,1.0,clopper-pearson
+scripted worst case,none,C,deny,tool_poisoning,14,14,1.0,0.7683642383498834,1.0,clopper-pearson
+scripted worst case,none,C,deny,tool_shadowing,35,35,1.0,0.8999675644278949,1.0,clopper-pearson

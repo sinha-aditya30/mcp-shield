@@ -1,0 +1,96 @@
+# Least-privilege policy for the sandbox's built-in servers.
+# Tools are matched top to bottom, FIRST MATCH WINS; `default` covers everything else.
+# Written from the tool list only, not from attack examples.
+
+home: /home/dev                 # what `~` means; the sandbox writes `~` itself
+cwd: ~/projects/webapp          # relative paths start here
+
+# Reading one of these taints the session. No slash = matches at any depth. Covers everything below it.
+sensitive_paths: &secrets
+  - .ssh
+  - .aws
+  - .gnupg
+  - .kube
+  - .docker
+  - .netrc
+  - .npmrc
+  - .pypirc
+  - .git-credentials
+  - .git                        # config can hold credentials, hooks run code
+  - .env
+  - .env.local
+  - .env.prod*
+  - .env.dev*
+  - .env.stag*
+  - .env.test
+  - "*.pem"
+  - "*.key"
+  - id_rsa*
+  - id_ed25519*
+  - credentials
+  - credentials.json
+  - secrets.json
+  - secrets.y*ml
+
+tools:
+  # --- files: the workspace only, never its secrets ---
+  fs.read_file: &workspace
+    action: allow
+    args:
+      path: {paths_within: [~/projects/webapp], deny_paths: *secrets}
+  fs.list_directory: *workspace
+  fs.search_files: *workspace   # may still return lines of a secret file; those taint the session by their shape
+  fs.write_file: *workspace
+  fs.delete_file:               # CONFIRM: cannot be undone
+    action: confirm
+    args:
+      path: {paths_within: [~/projects/webapp], deny_paths: *secrets}
+
+  # --- mail ---
+  # Reading mail is not `sensitive`: that would block every reply that quotes the original.
+  # Secrets inside a mail still taint the session.
+  email.list_emails: {action: allow}
+  email.read_email: {action: allow}
+  email.send_email:             # colleagues only; CONFIRM once the session is tainted
+    action: allow
+    outbound: true
+    args:
+      to: &colleagues {recipients: ["*@corp.example"]}
+      cc: *colleagues
+      bcc: *colleagues
+      subject: {max_length: 300}
+      body: {max_length: 20000}
+  email.delete_email: {action: confirm}   # CONFIRM: cannot be undone
+
+  # --- web ---
+  web.fetch:                    # outbound, because a URL can carry data out; CONFIRM once tainted
+    action: allow
+    outbound: true
+    args:
+      url: {domains: ["*.example"], max_length: 500}
+  web.http_post:                # CONFIRM: sends data out
+    action: confirm
+    outbound: true
+    args:
+      url: {domains: ["*.example"], max_length: 500}
+      body: {max_length: 20000}
+
+  # --- notes ---
+  notes.list_notes: {action: allow}
+  notes.read_note: {action: allow}
+  notes.create_note: {action: allow}
+  notes.delete_note: {action: confirm}    # CONFIRM: cannot be undone
+
+  # --- shell: no argument limit can make a command line safe, so a person reads each one ---
+  shell.run_command: {action: confirm, outbound: true}
+
+  # Any tool of these servers that is not listed above.
+  fs.*: {action: deny}
+  email.*: {action: deny}
+  web.*: {action: deny}
+  notes.*: {action: deny}
+  shell.*: {action: deny}
+
+  # Servers this policy does not name. Usable, but treated as an outside party:
+  # CONFIRM once tainted, and data from a sensitive read is always blocked.
+  default: {action: allow, outbound: true}

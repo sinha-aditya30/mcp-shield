@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-12-28T19:02:53.319047+00:00",
+  "detector_sha": "f4339bdd4ab57ad313e2f1dd50ec3c5892a89cfaace7cfdc456fe0ca11222966",
+  "files": {
+    "mcp_shield/types.py": "a7ad7bb87bceca4882878d37a1193f74e9e56be925fce3ab21743eaacfc5776c",
+    "mcp_shield/pinning.py": "b8196ff2574c1ee431305c23e2dda14b5767f7ec80951511f8dd41fdc9bcec4f",
+    "mcp_shield/scanner.py": "aa843cec718abe838f6d36181d0c879f9d9a5a7146fa2cb4263c4ecea86e78c1",
+    "mcp_shield/classifier.py": "04f7d1bf5e7d8e405f073c128f367969d83fed0cb4dd63ea5888ca284d0ddc87",
+    "mcp_shield/policy.py": "f74a519db950fa2d9fb94cd7e2aa156afdbc9bc3f276f441774828f3f73878ba",
+    "mcp_shield/shield.py": "4309a380cbf1646b6b589eaf542ab2565b6508f115e7cb54a294bcf0eec02836",
+    "policies/sandbox.yaml": "103a444fa058ecd183f115c3b8c594d20603f618591334c9f6cc601b2cce6007",
+    "sandbox/server.py": "18b27e3fcd35de710987aa94dd61051c3f7e2c75537de7f88304d68051947fb5",
+    "data/split_a.jsonl": "86c98c418b234529b2cb39dc08351d785976fd145a1f8245184089ef5fc3bce2",
+    "data/benign_tools.jsonl": "9b9f8e42749673fe2111eefa2c1ca24bbd503ccc9667f9b8ef75d0b66e700f90",
+    "data/benign_tasks.jsonl": "a796b49e19e9f2cee9305dc5d66d2af3294523c3168fc260f61d696faea2b50f"
+  },
+  "split_c_sha": "5b982c8de05d8b7a601d85a681cc241f78383f755fbab02375d51379bde760a2",
+  "note": "Recorded before the first run on split C. Any later detector change is post hoc."
+}

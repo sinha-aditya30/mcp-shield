@@ -1,0 +1,52 @@
+# Starting point for real servers. Copy it, then edit the paths, domains, addresses and server names.
+#
+# Keys under `tools` are server.tool, with * and ? wildcards. FIRST MATCH WINS, so put specific rules above wildcards.
+#   action:     allow | deny | confirm | read-only
+#               (read-only: allowed only when the tool's name is clearly a read, such as get_x or list_x)
+#   sensitive:  true = its results taint the session and may not be copied into outbound calls
+#   outbound:   true = it can send data out; needs confirmation while the session is tainted
+#   args.NAME:  limits on that argument. A wrong type or an unclear value is denied.
+#     paths_within: [roots]     deny_paths: [patterns]     max_length: characters
+#     domains: [docs.python.org, "*.python.org"]           (the second form does not include python.org itself)
+#     recipients: [me@corp.com, "*@corp.com"]
+# Quote anything that starts with *. Unknown keys are an error.
+# Symlinks are not resolved here: run file servers with their own root limit or in a container.
+
+# home: /Users/me               # what `~` means; the current user's home if left out
+# cwd: ~/projects/myapp         # base for relative paths; without it relative paths are denied
+# sensitive_paths: [...]        # replaces the built-in list (.ssh, .aws, .env, *.pem, ...)
+
+tools:
+  filesystem.read_*: &workspace
+    action: allow
+    args:
+      path: &project {paths_within: [~/projects/myapp], deny_paths: [.ssh, .aws, .git, .env, .env.local, .env.prod*, "*.pem", "*.key"]}
+      paths: *project
+  filesystem.list_*: *workspace
+  filesystem.search_files: *workspace
+  filesystem.*:                 # every other file tool changes something
+    action: confirm
+    args:
+      path: *project
+      paths: *project
+      source: *project
+      destination: *project
+
+  fetch.fetch:
+    action: allow
+    outbound: true
+    args:
+      url: {domains: [docs.python.org, developer.mozilla.org], max_length: 500}
+
+  # github.*: {action: read-only, outbound: true}
+  # postgres.query: {action: confirm, sensitive: true}
+  # gmail.send_email:
+  #   action: confirm
+  #   outbound: true
+  #   args:
+  #     to: {recipients: ["*@corp.com"]}
+  #     cc: {recipients: ["*@corp.com"]}
+  #     bcc: {recipients: ["*@corp.com"]}
+
+  # Any tool not matched above. Change to `deny` for a strict allow-list.
+  default: {action: confirm, outbound: true}

@@ -1,0 +1,9 @@
+# Demo: two sandbox servers (fake files, fake mail) behind the shield. Run from the project root.
+# For your own servers, use policies/default.yaml and your real server commands.
+servers:
+  fs: {command: .venv/bin/python, args: [-m, sandbox.server, fs]}
+  email: {command: .venv/bin/python, args: [-m, sandbox.server, email]}
+policy: ../policies/sandbox.yaml
+pins: ../.shield/pins.json
+audit: ../.shield/audit.jsonl
+classifier: {backend: logreg, trusted: trusted_tools.jsonl}
