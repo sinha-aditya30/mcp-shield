@@ -391,7 +391,7 @@ Table~\ref{tab:fail} lists every attack that got through. The verdicts are in \t
 \item \textbf{No adaptive attacker.} Our threat model lets the attacker know that scanning exists, but nobody attacked the final detector with that knowledge. A determined attacker should do better than split C.
 \item \textbf{Known unfixed hole in L2.} The frozen scanner examines at most about 200 matches per rule in one text. Quoted attack phrases count towards that cap but are only warned about. After about 200 quoted phrases, a real one is not examined, and the verdict falls from block to warn. The independent review found this. We left it in because the detector is frozen.
 \item \textbf{Policy written for the sandbox.} L4's results depend on a policy made for these built-in tools.
-\item \textbf{Not measured end to end.} The proxy process and the audit log were not in the path for attack success and utility; only their delay was measured, on one tool. The bypasses that review found in \texttt{proxy.py} show that harness results do not vouch for the proxy. The Docker image has not been built and CI has not run, so ``works in a container'' and ``passes CI'' are both unverified.
+\item \textbf{Not measured end to end.} The proxy process and the audit log were not in the path for attack success and utility; only their delay was measured, on one tool. The bypasses that review found in \texttt{proxy.py} show that harness results do not vouch for the proxy. The test suite and the attack regression pass in CI on Linux with Python 3.11 and 3.12. The Docker image has not been built, so ``works in a container'' is unverified.
 \end{itemize}
 
 \section{Ethics and Use of AI}

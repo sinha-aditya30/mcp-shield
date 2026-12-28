@@ -31,7 +31,7 @@ Intervals, per-class numbers and plots are in `results/`; the write-up is `docs/
 - No real model has been tested, so the question of how vulnerable small models are (RQ1) is open.
 - Split B, the main held-out set, is unwritten. It needs a human author who has not seen the detector or split A.
 - The comparison with Cisco's scanner (RQ4) has not run: `evalharness/external.py` has the setup commands.
-- The Docker image has not been built and CI has not run.
+- The Docker image has not been built.
 
 **Known problems**
 - The scanner looks at a limited number of matches per text. After about 200 quoted attack phrases, a real one is only a warning. It is in the frozen detector, so any fix must be reported as post hoc.

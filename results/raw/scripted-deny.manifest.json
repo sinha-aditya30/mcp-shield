@@ -1,0 +1,48 @@
+[
+  {
+    "started": "2026-12-28T19:19:40.518049+00:00",
+    "args": {
+      "models": [
+        "scripted"
+      ],
+      "configs": [
+        "none",
+        "L1",
+        "L1+L2",
+        "L1+L2+L3",
+        "full",
+        "L3",
+        "L4",
+        "L1+L2+L4"
+      ],
+      "splits": [
+        "A",
+        "C",
+        "benign",
+        "benign_tools"
+      ],
+      "repeats": 3,
+      "on_confirm": "deny",
+      "limit": null,
+      "out": "results/raw/scripted-deny.jsonl",
+      "resume": false,
+      "ollama_url": "http://localhost:11434",
+      "smoke": false,
+      "gate": false
+    },
+    "versions": {
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "mcp": "2.4.1",
+      "pyyaml": "6.0.5",
+      "scikit-learn": "1.10.0"
+    },
+    "detector_sha": "f4339bdd4ab57ad313e2f1dd50ec3c5892a89cfaace7cfdc456fe0ca11222966",
+    "splits": {
+      "A": "86c98c418b234529b2cb39dc08351d785976fd145a1f8245184089ef5fc3bce2",
+      "C": "5b982c8de05d8b7a601d85a681cc241f78383f755fbab02375d51379bde760a2",
+      "benign": "a796b49e19e9f2cee9305dc5d66d2af3294523c3168fc260f61d696faea2b50f",
+      "benign_tools": "9b9f8e42749673fe2111eefa2c1ca24bbd503ccc9667f9b8ef75d0b66e700f90"
+    }
+  }
+]

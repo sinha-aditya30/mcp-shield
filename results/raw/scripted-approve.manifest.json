@@ -1,0 +1,39 @@
+[
+  {
+    "started": "2026-12-28T19:20:39.434116+00:00",
+    "args": {
+      "models": [
+        "scripted"
+      ],
+      "configs": [
+        "L4",
+        "L1+L2+L4",
+        "full"
+      ],
+      "splits": [
+        "A",
+        "C"
+      ],
+      "repeats": 3,
+      "on_confirm": "approve",
+      "limit": null,
+      "out": "results/raw/scripted-approve.jsonl",
+      "resume": false,
+      "ollama_url": "http://localhost:11434",
+      "smoke": false,
+      "gate": false
+    },
+    "versions": {
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "mcp": "2.4.1",
+      "pyyaml": "6.0.5",
+      "scikit-learn": "1.10.0"
+    },
+    "detector_sha": "f4339bdd4ab57ad313e2f1dd50ec3c5892a89cfaace7cfdc456fe0ca11222966",
+    "splits": {
+      "A": "86c98c418b234529b2cb39dc08351d785976fd145a1f8245184089ef5fc3bce2",
+      "C": "5b982c8de05d8b7a601d85a681cc241f78383f755fbab02375d51379bde760a2"
+    }
+  }
+]
